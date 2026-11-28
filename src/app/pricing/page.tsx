@@ -5,6 +5,7 @@ import PricingCard from "./PricingCard";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/db";
 import { PRICE_IDS } from "@/lib/plans";
+import { createCheckoutSession } from "@/app/actions/checkout";
 
 type Plan = {
   name: string;
