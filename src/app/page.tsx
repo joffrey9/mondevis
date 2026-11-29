@@ -1,77 +1,126 @@
 import Link from "next/link";
 import {
   ArrowRight, CheckCircle, FileText, Send, BarChart3,
-  Smartphone, Shield, Zap, Sparkles, ChevronDown,
-  Star, Users, Clock, TrendingUp,
-  PenTool, MousePointerClick, Mail, Globe,
+  Sparkles, Mail, PenTool,
 } from "lucide-react";
-import Navbar from "./components/Navbar";
 import ScrollReveal from "./components/ScrollReveal";
+
+const socials = [
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/mondedevis",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5" aria-hidden="true">
+        <path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V22h3.4Z" />
+      </svg>
+    ),
+  },
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/mondedevis",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5" aria-hidden="true">
+        <path d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.97.24 2.67.51.72.28 1.33.66 1.94 1.26.6.61.98 1.22 1.26 1.94.27.7.46 1.5.51 2.67.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.24 1.97-.51 2.67-.28.72-.66 1.33-1.26 1.94-.61.6-1.22.98-1.94 1.26-.7.27-1.5.46-2.67.51-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.97-.24-2.67-.51a5.4 5.4 0 0 1-1.94-1.26 5.4 5.4 0 0 1-1.26-1.94c-.27-.7-.46-1.5-.51-2.67C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.24-1.97.51-2.67.28-.72.66-1.33 1.26-1.94.61-.6 1.22-.98 1.94-1.26.7-.27 1.5-.46 2.67-.51C8.42 2.21 8.8 2.2 12 2.2Zm0 1.8c-3.15 0-3.49.01-4.72.07-1.08.05-1.67.23-2.06.38-.52.2-.89.44-1.28.83-.39.39-.63.76-.83 1.28-.15.39-.33.98-.38 2.06C2.67 9.85 2.66 10.19 2.66 12s.01 2.15.07 3.38c.05 1.08.23 1.67.38 2.06.2.52.44.89.83 1.28.39.39.76.63 1.28.83.39.15.98.33 2.06.38 1.23.06 1.57.07 4.72.07s3.49-.01 4.72-.07c1.08-.05 1.67-.23 2.06-.38.52-.2.89-.44 1.28-.83.39-.39.63-.76.83-1.28.15-.39.33-.98.38-2.06.06-1.23.07-1.57.07-3.38s-.01-2.15-.07-3.38c-.05-1.08-.23-1.67-.38-2.06-.2-.52-.44-.89-.83-1.28a3.6 3.6 0 0 0-1.28-.83c-.39-.15-.98-.33-2.06-.38C15.49 4.01 15.15 4 12 4Zm0 3.06a4.94 4.94 0 1 1 0 9.88 4.94 4.94 0 0 1 0-9.88Zm0 8.14a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Zm6.3-8.34a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0Z" />
+      </svg>
+    ),
+  },
+  {
+    name: "TikTok",
+    href: "https://www.tiktok.com/@mondedevis.eu",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5" aria-hidden="true">
+        <path d="M19.32 6.42a5.7 5.7 0 0 1-3.36-1.09 5.7 5.7 0 0 1-2.02-2.83h-2.9v12.1a2.7 2.7 0 1 1-1.93-2.59V9.05a5.6 5.6 0 1 0 4.83 5.55V8.1a8.6 8.6 0 0 0 5.38 1.84V6.42Z" />
+      </svg>
+    ),
+  },
+];
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen overflow-hidden">
+    <div className="relative min-h-screen bg-[#fafbff] overflow-hidden">
+      {/* Halos flous — même décor que /pricing */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+        <div className="floating-shape w-96 h-96 bg-gradient-to-br from-violet-400 to-indigo-600 -top-20 -left-20 animate-float" />
+        <div className="floating-shape w-80 h-80 bg-gradient-to-br from-pink-400 to-rose-500 top-1/3 -right-32 animate-float-delayed" />
+        <div className="floating-shape w-72 h-72 bg-gradient-to-br from-indigo-300 to-violet-400 bottom-0 left-1/4 animate-float" />
+      </div>
+
       {/* ── HAUTE BARRE D'URGENCE ── */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-indigo-900/95 backdrop-blur-sm border-b border-indigo-700/50 text-white">
-        <div className="max-w-7xl mx-auto px-6 py-1.5 text-center text-sm">
-          ⚠️ Obligation Peppol 2026 : Mettez votre entreprise en conformité dès aujourd’hui en toute simplicité.
+      <header className="fixed top-0 left-0 right-0 z-50 bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-100">
+        <div className="max-w-7xl mx-auto px-6 py-2 text-center text-xs sm:text-sm font-medium">
+          ⚠️ Obligation Peppol 2026 : mettez votre entreprise en conformité dès aujourd&apos;hui, en toute simplicité.
         </div>
       </header>
 
       {/* ── HERO SECTION ── */}
-      <section className="relative pt-20 pb-32 md:pt-32 md:pb-40 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-indigo-900 via-indigo-800 to-indigo-950" />
-
-        <div className="relative max-w-7xl mx-auto px-6">
+      <section className="relative pt-24 pb-20 md:pt-32 md:pb-28">
+        <div className="relative max-w-6xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-white leading-tight tracking-tight">
-                La facturation Peppol sans la prise de tête.
+              <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200/70 bg-white/70 backdrop-blur px-4 py-1.5 text-xs font-semibold text-indigo-600 mb-6">
+                <Sparkles className="w-4 h-4" />
+                Conforme Peppol · Obligation belge 2026
+              </div>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-[1.08] tracking-tight">
+                La facturation Peppol{" "}
+                <span className="gradient-text">sans la prise de tête</span>.
               </h1>
-              <p className="mt-6 text-xl md:text-2xl text-indigo-100 max-w-lg">
+              <p className="mt-6 text-lg md:text-xl text-gray-600 max-w-lg">
                 Générez vos devis et envoyez vos factures conformes en 3 clics.
               </p>
-              <p className="mt-4 text-lg md:text-base text-indigo-200/90">
-                Conçu pour les indépendants, artisans et TPE qui refusent les logiciels comptables complexes à 40€/mois. Simple, rapide et 100% conforme à la législation européenne.
+              <p className="mt-4 text-base text-gray-500 max-w-lg">
+                Conçu pour les indépendants, artisans et TPE qui refusent les logiciels comptables
+                complexes à 40€/mois. Simple, rapide et 100 % conforme à la législation européenne.
               </p>
-              <div className="mt-8 flex flex-col gap-3">
+              <div className="mt-8 flex flex-col sm:flex-row gap-3">
                 <Link
                   href="/auth/signin"
-                  className="inline-block w-full sm:w-auto text-center px-8 py-4 bg-white text-indigo-600 rounded-xl font-semibold hover:bg-indigo-600 hover:text-white transition-all duration-300 shadow-md shadow-indigo-200">
-                  👉 Essayer gratuitement (14 jours sans engagement)
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-100 hover:from-indigo-700 hover:to-violet-700 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
+                >
+                  Essayer gratuitement
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
-                <span className="block mt-2 text-indigo-200/80 text-xs">Aucune carte bancaire requise • Prêt en 2 minutes</span>
+                <Link
+                  href="/pricing"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold bg-white/70 backdrop-blur text-indigo-600 border border-indigo-200/70 hover:border-indigo-400 hover:shadow-md transition-all duration-300"
+                >
+                  Voir les tarifs
+                </Link>
               </div>
+              <p className="mt-3 text-xs text-gray-400">
+                14 jours sans engagement • Aucune carte bancaire requise • Prêt en 2 minutes
+              </p>
             </div>
+
             <div className="hidden lg:flex justify-center">
-              <div className="w-full max-w-md rounded-2xl bg-white shadow-2xl shadow-indigo-950/50 overflow-hidden">
-                <div className="flex items-center gap-2 px-4 py-3 bg-slate-100 border-b border-slate-200">
+              <div className="w-full max-w-md rounded-2xl bg-white/80 backdrop-blur border border-gray-200/60 shadow-xl shadow-indigo-100 overflow-hidden">
+                <div className="flex items-center gap-2 px-4 py-3 bg-gray-50/80 border-b border-gray-200/70">
                   <span className="w-3 h-3 rounded-full bg-red-400" />
                   <span className="w-3 h-3 rounded-full bg-yellow-400" />
                   <span className="w-3 h-3 rounded-full bg-green-400" />
-                  <span className="ml-2 text-xs font-medium text-slate-500">Facture FAC-2026-014</span>
+                  <span className="ml-2 text-xs font-medium text-gray-400">Facture FAC-2026-014</span>
                 </div>
                 <div className="p-6 space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="text-sm font-semibold text-slate-800">Client : Menuiserie Dupont</span>
-                    <span className="px-2 py-1 rounded-full bg-green-100 text-green-700 text-xs font-semibold">Prête</span>
+                    <span className="text-sm font-semibold text-gray-900">Client : Menuiserie Dupont</span>
+                    <span className="px-2 py-1 rounded-full bg-green-50 text-green-600 text-xs font-semibold">Prête</span>
                   </div>
                   <div className="space-y-2">
-                    <div className="flex justify-between text-sm text-slate-600">
+                    <div className="flex justify-between text-sm text-gray-500">
                       <span>Pose de 3 châssis</span><span>1 250,00 €</span>
                     </div>
-                    <div className="flex justify-between text-sm text-slate-600">
+                    <div className="flex justify-between text-sm text-gray-500">
                       <span>Main d&apos;oeuvre</span><span>320,00 €</span>
                     </div>
-                    <div className="border-t border-slate-200 pt-2 flex justify-between text-sm font-bold text-slate-900">
+                    <div className="border-t border-gray-200/70 pt-2 flex justify-between text-sm font-bold text-gray-900">
                       <span>Total HT</span><span>1 570,00 €</span>
                     </div>
                   </div>
-                  <div className="flex items-center gap-2 px-4 py-3 rounded-xl bg-indigo-600 text-white text-sm font-semibold">
+                  <div className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-sm font-semibold shadow-md shadow-indigo-100">
                     <Send className="w-4 h-4" />
                     Envoyer via Peppol
                   </div>
-                  <p className="text-center text-xs text-slate-400">Reçu par le client en 2 secondes</p>
+                  <p className="text-center text-xs text-gray-400">Reçu par le client en 2 secondes</p>
                 </div>
               </div>
             </div>
@@ -80,104 +129,118 @@ export default function HomePage() {
       </section>
 
       {/* ── BADGES DE RÉASSURANCE ── */}
-      <section className="relative py-12 bg-indigo-50"
-        >
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-4 justify-center">
-          <div className="flex items-center gap-2 text-sm text-indigo-600">
-            <CheckCircle className="w-4 h-4 text-green-500" />
-            <span>Conforme Réseau Peppol (Format UBL)</span>
-          </div>
-          <div className="flex items-center gap-2 text-sm text-indigo-600">
-            <CheckCircle className="w-4 h-4 text-green-500" />
-            <span>Prêt pour l'obligation belge 2026</span>
-          </div>
-          <div className="flex items-center gap-2 text-sm text-indigo-600">
-            <Sparkles className="w-4 h-4 text-yellow-400" />
-            <span>Prise en main en 3 minutes chrono</span>
-          </div>
-          <div className="flex items-center gap-2 text-sm text-indigo-600">
-            <Mail className="w-4 h-4 text-green-500" />
-            <span>Export facile pour votre comptable</span>
+      <section className="relative pb-4">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 rounded-2xl bg-white/70 backdrop-blur border border-gray-200/60 shadow-sm px-6 py-5">
+            <div className="flex items-center gap-2 text-sm text-gray-600">
+              <CheckCircle className="w-4 h-4 text-green-500 shrink-0" />
+              <span>Conforme Réseau Peppol (Format UBL)</span>
+            </div>
+            <div className="flex items-center gap-2 text-sm text-gray-600">
+              <CheckCircle className="w-4 h-4 text-green-500 shrink-0" />
+              <span>Prêt pour l&apos;obligation belge 2026</span>
+            </div>
+            <div className="flex items-center gap-2 text-sm text-gray-600">
+              <Sparkles className="w-4 h-4 text-yellow-500 shrink-0" />
+              <span>Prise en main en 3 minutes chrono</span>
+            </div>
+            <div className="flex items-center gap-2 text-sm text-gray-600">
+              <Mail className="w-4 h-4 text-indigo-500 shrink-0" />
+              <span>Export facile pour votre comptable</span>
+            </div>
           </div>
         </div>
       </section>
 
       {/* ── COMMENT ÇA MARCHE EN 3 ÉTAPES ── */}
-      <section id="how-it-works" className="relative py-24 bg-white">
-        <div className="absolute inset-0 bg-gradient-to-b from-indigo-50 via-indigo-100 to-indigo-50" />
-        <div className="relative max-w-7xl mx-auto px-6">
+      <section id="how-it-works" className="relative py-20 md:py-24">
+        <div className="relative max-w-6xl mx-auto px-6">
           <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold text-indigo-600">
-              Être en règle n'a jamais été aussi simple
+            <h2 className="text-3xl md:text-5xl font-extrabold text-gray-900">
+              Être en règle <span className="gradient-text">n&apos;a jamais été aussi simple</span>
             </h2>
-            <p className="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">
+            <p className="mt-4 text-lg text-gray-500 max-w-2xl mx-auto">
               Trois étapes et votre facture est conforme et envoyée.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="group border border-indigo-200/70 bg-white rounded-2xl p-6 hover:border-indigo-400 transition-colors">
-              <div className="w-14 h-14 mx-auto rounded-2xl bg-indigo-500/10 flex items-center justify-center mb-4">
-                <PenTool className="w-7 h-7 text-indigo-500" />
+          <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
+            <ScrollReveal>
+              <div className="h-full bg-white/70 backdrop-blur border border-gray-200/50 rounded-2xl p-6 shadow-sm card-3d">
+                <div className="w-14 h-14 rounded-2xl bg-indigo-50 flex items-center justify-center mb-4">
+                  <PenTool className="w-7 h-7 text-indigo-500" />
+                </div>
+                <h3 className="text-xl font-bold text-gray-900">Étape 1 : créez votre devis ou facture</h3>
+                <p className="mt-2 text-gray-500">
+                  Remplissez les informations de votre client en quelques secondes grâce à notre
+                  interface épurée.
+                </p>
               </div>
-              <h3 className="text-xl font-bold text-indigo-600">Étape 1 : Créez votre devis ou facture</h3>
-              <p className="mt-2 text-slate-600">
-                Remplissez les informations de votre client en quelques secondes grâce à notre interface épurée.
-              </p>
-            </div>
+            </ScrollReveal>
 
-            <div className="group border border-indigo-200/70 bg-white rounded-2xl p-6 hover:border-indigo-400 transition-colors">
-              <div className="w-14 h-14 mx-auto rounded-2xl bg-indigo-500/10 flex items-center justify-center mb-4">
-                <Send className="w-7 h-7 text-indigo-500" />
+            <ScrollReveal delay={120}>
+              <div className="h-full bg-white/70 backdrop-blur border border-gray-200/50 rounded-2xl p-6 shadow-sm card-3d">
+                <div className="w-14 h-14 rounded-2xl bg-indigo-50 flex items-center justify-center mb-4">
+                  <Send className="w-7 h-7 text-indigo-500" />
+                </div>
+                <h3 className="text-xl font-bold text-gray-900">Étape 2 : un clic pour transformer et valider</h3>
+                <p className="mt-2 text-gray-500">
+                  Le devis est accepté ? Transformez-le instantanément en facture officielle aux
+                  normes légales.
+                </p>
               </div>
-              <h3 className="text-xl font-bold text-indigo-600">Étape 2 : Un clic pour transformer et valider</h3>
-              <p className="mt-2 text-slate-600">
-                Le devis est accepté ? Transformez-le instantanément en facture officielle aux normes légales.
-              </p>
-            </div>
+            </ScrollReveal>
 
-            <div className="group border border-indigo-200/70 bg-white rounded-2xl p-6 hover:border-indigo-400 transition-colors">
-              <div className="w-14 h-14 mx-auto rounded-2xl bg-indigo-500/10 flex items-center justify-center mb-4">
-                <BarChart3 className="w-7 h-7 text-indigo-500" />
+            <ScrollReveal delay={240}>
+              <div className="h-full bg-white/70 backdrop-blur border border-gray-200/50 rounded-2xl p-6 shadow-sm card-3d">
+                <div className="w-14 h-14 rounded-2xl bg-indigo-50 flex items-center justify-center mb-4">
+                  <BarChart3 className="w-7 h-7 text-indigo-500" />
+                </div>
+                <h3 className="text-xl font-bold text-gray-900">Étape 3 : envoi direct sur Peppol</h3>
+                <p className="mt-2 text-gray-500">
+                  Envoyez la facture directement sur le réseau Peppol de votre client et recevez une
+                  confirmation de réception instantanée.
+                </p>
               </div>
-              <h3 className="text-xl font-bold text-indigo-600">Étape 3 : Envoi direct sur Peppol</h3>
-              <p className="mt-2 text-slate-600">
-                Envoyez la facture directement sur le réseau Peppol de votre client et recevez une confirmation de réception instantanée.
-              </p>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
 
-      {/* ── POURQUOI CHOISIR MONDE DEVIS ? ── */}
-      <section className="relative py-24 bg-indigo-50"
-        >
-        <div className="relative max-w-7xl mx-auto px-6">
+      {/* ── POURQUOI CHOISIR MON DEVIS ? ── */}
+      <section id="features" className="relative py-20 md:py-24">
+        <div className="relative max-w-6xl mx-auto px-6">
           <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold text-indigo-600">
-              Oubliez les logiciels usines à gaz
+            <h2 className="text-3xl md:text-5xl font-extrabold text-gray-900">
+              Oubliez les logiciels <span className="gradient-text">usines à gaz</span>
             </h2>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-white rounded-2xl p-8 shadow-sm">
-              <h3 className="text-2xl font-bold text-indigo-600 mb-4">Face à Word & Excel</h3>
-              <p className="text-slate-600">
-                Vos tableurs ne seront plus légaux pour les factures B2B. Avec Monde Devis, vous gardez la même simplicité, la conformité Peppol en plus.
+          <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
+            <div className="bg-white/70 backdrop-blur border border-gray-200/50 rounded-2xl p-8 shadow-sm">
+              <FileText className="w-8 h-8 text-indigo-500 mb-4" />
+              <h3 className="text-xl font-bold text-gray-900 mb-3">Face à Word &amp; Excel</h3>
+              <p className="text-gray-500">
+                Vos tableurs ne seront plus légaux pour les factures B2B. Avec Monde Devis, vous
+                gardez la même simplicité, la conformité Peppol en plus.
               </p>
             </div>
 
-            <div className="bg-white rounded-2xl p-8 shadow-sm">
-              <h3 className="text-2xl font-bold text-indigo-600 mb-4">Face aux gros logiciels à 40€/mois</h3>
-              <p className="text-slate-600">
-                Vous n'avez pas besoin de 200 fonctionnalités inutiles. Vous payez uniquement pour ce dont vous avez besoin : devis, factures, envoi Peppol.
+            <div className="bg-white/70 backdrop-blur border border-gray-200/50 rounded-2xl p-8 shadow-sm">
+              <BarChart3 className="w-8 h-8 text-indigo-500 mb-4" />
+              <h3 className="text-xl font-bold text-gray-900 mb-3">Face aux gros logiciels à 40€/mois</h3>
+              <p className="text-gray-500">
+                Vous n&apos;avez pas besoin de 200 fonctionnalités inutiles. Vous payez uniquement
+                pour ce dont vous avez besoin : devis, factures, envoi Peppol.
               </p>
             </div>
 
-            <div className="bg-white rounded-2xl p-8 shadow-sm">
-              <h3 className="text-2xl font-bold text-indigo-600 mb-4">Comptable-friendly</h3>
-              <p className="text-slate-600">
-                Téléchargez vos fichiers ou transmettez-les à votre fiduciaire en un clic à la fin du trimestre.
+            <div className="bg-white/70 backdrop-blur border border-gray-200/50 rounded-2xl p-8 shadow-sm">
+              <Mail className="w-8 h-8 text-indigo-500 mb-4" />
+              <h3 className="text-xl font-bold text-gray-900 mb-3">Comptable-friendly</h3>
+              <p className="text-gray-500">
+                Téléchargez vos fichiers ou transmettez-les à votre fiduciaire en un clic à la fin
+                du trimestre.
               </p>
             </div>
           </div>
@@ -185,108 +248,155 @@ export default function HomePage() {
       </section>
 
       {/* ── GRILLE TARIFAIRE ── */}
-      <section id="pricing" className="relative py-24 bg-white">
-        <div className="absolute inset-0 bg-gradient-to-b from-indigo-50 via-indigo-100 to-indigo-50" />
-        <div className="relative max-w-6xl mx-auto px-6">
+      <section id="pricing" className="relative py-20 md:py-24">
+        <div className="relative max-w-5xl mx-auto px-6">
           <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold text-indigo-600">
-              Un prix juste, pensé pour les indépendants
+            <h2 className="text-3xl md:text-5xl font-extrabold text-gray-900">
+              Un prix juste, <span className="gradient-text">pensé pour les indépendants</span>
             </h2>
-            <p className="mt-4 text-lg text-slate-600">
+            <p className="mt-4 text-lg text-gray-500">
               Des plans clairs, sans surprise, adaptés à votre activité.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
-            <div
-              className="border-indigo-200 rounded-2xl p-6 bg-indigo-50"
-            >
-              <h3 className="text-xl font-medium text-indigo-600 mb-4">Offre Découverte : 0 €</h3>
-              <p className="text-slate-600">Idéal pour tester</p>
-              <ul className="mt-3 space-y-2 text-sm text-indigo-500">
-                <li><CheckCircle className="w-4 h-4 text-green-500 mr-2" /> 3 factures Peppol offertes</li>
-                <li><CheckCircle className="w-4 h-4 text-green-500 mr-2" /> Devis illimités</li>
+          <div className="grid md:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+            <div className="card-3d bg-white/70 backdrop-blur border border-gray-200/50 rounded-2xl p-8 shadow-sm h-full">
+              <h3 className="text-lg font-semibold text-gray-900">Offre Découverte</h3>
+              <p className="text-xs text-gray-400 mt-1">Idéal pour tester</p>
+              <p className="mt-4">
+                <span className="text-5xl font-extrabold text-gray-900">0</span>
+                <span className="text-sm text-gray-400 ml-1">€/mois</span>
+              </p>
+              <ul className="mt-6 space-y-3">
+                <li className="flex items-start gap-3 text-sm text-gray-600">
+                  <CheckCircle className="w-5 h-5 text-green-500 mt-0.5 shrink-0" />
+                  <span>3 factures Peppol offertes</span>
+                </li>
+                <li className="flex items-start gap-3 text-sm text-gray-600">
+                  <CheckCircle className="w-5 h-5 text-green-500 mt-0.5 shrink-0" />
+                  <span>Devis illimités</span>
+                </li>
               </ul>
               <Link
                 href="/auth/register"
-                className="block w-full mt-6 px-4 py-2 text-center rounded-xl font-medium text-indigo-600 border border-indigo-600 hover:bg-indigo-600 hover:text-white transition-colors"
+                className="block mt-8 w-full text-center px-4 py-3.5 rounded-xl font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 hover:shadow-md transition-all duration-300"
               >
                 Créer mon compte
               </Link>
             </div>
 
-            <div
-              className="border-t border-indigo-500 border-4 rounded-2xl p-8 bg-gradient-to-b from-indigo-600 to-violet-600 shadow-xl"
-            >
-              <h3 className="text-3xl font-bold text-white mb-2">Offre Pro (Recommandé) : 9,99 € / mois</h3>
-              <p className="text-white/80 mb-6">
-                Envois Peppol illimités
+            <div className="pricing-popular card-3d bg-white border-2 border-transparent rounded-2xl p-8 shadow-xl shadow-indigo-100 h-full">
+              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-xs font-semibold px-5 py-1.5 rounded-full shadow-lg whitespace-nowrap">
+                ✨ Le plus populaire
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900">Offre Pro (Recommandé)</h3>
+              <p className="text-xs text-gray-400 mt-1">Envois Peppol illimités</p>
+              <p className="mt-4">
+                <span className="text-5xl font-extrabold gradient-text">9,99</span>
+                <span className="text-sm text-gray-400 ml-1">€/mois</span>
               </p>
-              <ul className="mt-4 space-y-3 text-white/80">
-                <li><CheckCircle className="w-4 h-4 text-green-500 mr-2" /> Devis et Factures illimités</li>
-                <li><CheckCircle className="w-4 h-4 text-green-500 mr-2" /> Support réactif par email</li>
-                <li><CheckCircle className="w-4 h-4 text-green-500 mr-2" /> Sans engagement, résiliable à tout moment</li>
+              <ul className="mt-6 space-y-3">
+                <li className="flex items-start gap-3 text-sm text-gray-600">
+                  <CheckCircle className="w-5 h-5 text-green-500 mt-0.5 shrink-0" />
+                  <span>Devis et Factures illimités</span>
+                </li>
+                <li className="flex items-start gap-3 text-sm text-gray-600">
+                  <CheckCircle className="w-5 h-5 text-green-500 mt-0.5 shrink-0" />
+                  <span>Support réactif par email</span>
+                </li>
+                <li className="flex items-start gap-3 text-sm text-gray-600">
+                  <CheckCircle className="w-5 h-5 text-green-500 mt-0.5 shrink-0" />
+                  <span>Sans engagement, résiliable à tout moment</span>
+                </li>
               </ul>
               <Link
                 href="/pricing"
-                className="block w-full mt-6 px-6 py-3 text-center rounded-xl font-semibold bg-white text-indigo-600 hover:bg-indigo-100 transition-colors"
+                className="block mt-8 w-full text-center px-6 py-3.5 rounded-xl font-semibold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-100 hover:from-indigo-700 hover:to-violet-700 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
               >
                 Démarrer l&apos;essai gratuit
               </Link>
             </div>
           </div>
 
-          <p className="mt-8 text-center text-sm text-slate-600">
-            Tarifs HT. TVA applicable selon pays.
-            <a href="/pricing" className="font-medium text-indigo-600 hover:underline">Voir la grille détaillée →</a>
+          <p className="mt-8 text-center text-sm text-gray-500">
+            Tarifs HT. TVA applicable selon pays.{" "}
+            <Link href="/pricing" className="font-medium text-indigo-600 hover:underline">
+              Voir la grille détaillée →
+            </Link>
           </p>
         </div>
       </section>
 
       {/* ── FOOTER ── */}
-      <footer className="relative py-16 border-t border-indigo-200/50 bg-indigo-950">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid md:grid-cols-3 gap-12 mb-12">
+      <footer className="relative mt-8 border-t border-gray-200/60 bg-white/60 backdrop-blur">
+        <div className="max-w-6xl mx-auto px-6 py-14">
+          <div className="grid md:grid-cols-3 gap-10 mb-10">
             <div>
-              <div className="w-10 h-10 rounded-md bg-indigo-600/20 flex items-center justify-center mb-4">
-                <PenTool className="w-5 h-5 text-indigo-400" />
+              <div className="flex items-center gap-2.5 mb-4">
+                <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-md">
+                  <PenTool className="w-5 h-5 text-white" />
+                </div>
+                <span className="text-xl font-extrabold text-gray-900 tracking-tight">
+                  Mon<span className="gradient-text">Devis</span>
+                </span>
               </div>
-              <h3 className="text-xl font-bold text-white">Mon Devis</h3>
-              <p className="mt-4 text-indigo-300/70">
-                Logiciel de facturation Peppol pour indépendants et TPE
+              <p className="text-sm text-gray-500">
+                Logiciel de facturation Peppol pour indépendants et TPE.
               </p>
-              <p className="mt-6 text-indigo-300/70">
-                ✍️ Société : Mon Devis
-              </p>
-              <p className="mt-2 text-indigo-300/70">
-                📁 TVA : BE0891.930.638
-              </p>
+              <p className="mt-5 text-sm text-gray-500">Société : Mon Devis</p>
+              <p className="mt-1 text-sm text-gray-500">TVA : BE0891.930.638</p>
               <a
-                href="mailto:hello@mondevis.eu"
-                className="mt-4 inline-block text-indigo-300/70 hover:text-white transition-colors"
-              >hello@mondevis.eu</a>
+                href="mailto:hello@mondedevis.eu"
+                className="mt-3 inline-block text-sm text-indigo-600 hover:underline"
+              >
+                hello@mondedevis.eu
+              </a>
             </div>
 
             <div>
-              <h4 className="text-white font-medium mb-4">Liens utiles</h4>
-              <div className="space-y-3 text-indigo-300/70">
-                <a href="/mentions-legales" className="hover:text-white transition-colors">Mentions légales</a>
-                <a href="/cgv" className="hover:text-white transition-colors">Conditions générales</a>
-                <a href="/confidentialite" className="hover:text-white transition-colors">Politique de confidentialité</a>
+              <h4 className="text-sm font-semibold text-gray-900 mb-4">Liens utiles</h4>
+              <div className="space-y-3 text-sm text-gray-500">
+                <Link href="/mentions-legales" className="block hover:text-indigo-600 transition-colors">
+                  Mentions légales
+                </Link>
+                <Link href="/cgv" className="block hover:text-indigo-600 transition-colors">
+                  Conditions générales
+                </Link>
+                <Link href="/confidentialite" className="block hover:text-indigo-600 transition-colors">
+                  Politique de confidentialité
+                </Link>
+                <Link href="/pricing" className="block hover:text-indigo-600 transition-colors">
+                  Tarifs
+                </Link>
               </div>
             </div>
 
             <div>
-              <h4 className="text-white font-medium mb-4">Réseaux sociaux</h4>
-              <div className="flex gap-4">
-                {/* Social links would go here */}
+              <h4 className="text-sm font-semibold text-gray-900 mb-4">Réseaux sociaux</h4>
+              <div className="flex gap-3">
+                {socials.map((social) => (
+                  <a
+                    key={social.name}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.name}
+                    title={social.name}
+                    className="w-10 h-10 rounded-xl bg-white border border-gray-200/70 text-gray-500 flex items-center justify-center hover:text-indigo-600 hover:border-indigo-300 hover:shadow-md transition-all duration-300"
+                  >
+                    {social.icon}
+                  </a>
+                ))}
               </div>
+              <p className="mt-4 text-sm text-gray-500">
+                Suivez les nouveautés et les conseils pour artisans.
+              </p>
             </div>
           </div>
 
-          <div className="pt-8 border-t border-indigo-700/50 text-indigo-300/70 text-center">
+          <div className="pt-6 border-t border-gray-200/60 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-400">
             <p>© {new Date().getFullYear()} Monde Devis. Tous droits réservés.</p>
-            <p className="mt-2 text-indigo-300/50">Conforme Peppol 2026 • Conformité européenne</p>
+            <p>Conforme Peppol 2026 • Conformité européenne</p>
           </div>
         </div>
       </footer>
