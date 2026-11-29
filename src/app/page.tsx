@@ -25,11 +25,29 @@ const socials = [
     ),
   },
   {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/in/joffrey-fortemps-b56664a7",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5" aria-hidden="true">
+        <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.36-1.85c3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45Z" />
+      </svg>
+    ),
+  },
+  {
     name: "TikTok",
     href: "https://www.tiktok.com/@mondedevis.eu",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5" aria-hidden="true">
         <path d="M19.32 6.42a5.7 5.7 0 0 1-3.36-1.09 5.7 5.7 0 0 1-2.02-2.83h-2.9v12.1a2.7 2.7 0 1 1-1.93-2.59V9.05a5.6 5.6 0 1 0 4.83 5.55V8.1a8.6 8.6 0 0 0 5.38 1.84V6.42Z" />
+      </svg>
+    ),
+  },
+  {
+    name: "YouTube",
+    href: "https://www.youtube.com/@joffreyfortemps5372",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5" aria-hidden="true">
+        <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
       </svg>
     ),
   },
