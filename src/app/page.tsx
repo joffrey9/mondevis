@@ -207,11 +207,12 @@ export default function HomePage() {
                 <li><CheckCircle className="w-4 h-4 text-green-500 mr-2" /> 3 factures Peppol offertes</li>
                 <li><CheckCircle className="w-4 h-4 text-green-500 mr-2" /> Devis illimités</li>
               </ul>
-              <button
-                className="w-full mt-6 px-4 py-2 rounded-xl font-medium text-indigo-600 border border-indigo-600 hover:bg-indigo-600 hover:text-white transition-colors"
+              <Link
+                href="/auth/register"
+                className="block w-full mt-6 px-4 py-2 text-center rounded-xl font-medium text-indigo-600 border border-indigo-600 hover:bg-indigo-600 hover:text-white transition-colors"
               >
                 Créer mon compte
-              </button>
+              </Link>
             </div>
 
             <div
@@ -226,11 +227,12 @@ export default function HomePage() {
                 <li><CheckCircle className="w-4 h-4 text-green-500 mr-2" /> Support réactif par email</li>
                 <li><CheckCircle className="w-4 h-4 text-green-500 mr-2" /> Sans engagement, résiliable à tout moment</li>
               </ul>
-              <button
-                className="w-full mt-6 px-6 py-3 rounded-xl font-semibold bg-white text-indigo-600 hover:bg-indigo-100 transition-colors"
+              <Link
+                href="/pricing"
+                className="block w-full mt-6 px-6 py-3 text-center rounded-xl font-semibold bg-white text-indigo-600 hover:bg-indigo-100 transition-colors"
               >
-                Démarrer l'essai gratuit
-              </button>
+                Démarrer l&apos;essai gratuit
+              </Link>
             </div>
           </div>
 

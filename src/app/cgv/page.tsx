@@ -5,7 +5,7 @@ export default function CgvPage() {
     <div className="min-h-screen py-20 px-6 bg-white">
       <div className="max-w-3xl mx-auto prose prose-gray">
         <h1 className="text-3xl font-bold text-gray-900">Conditions générales de vente et d&apos;utilisation</h1>
-        <p className="text-sm text-gray-500 mt-2">Dernière mise à jour : 16 août 2026</p>
+        <p className="text-sm text-gray-500 mt-2">Dernière mise à jour : 29 novembre 2026</p>
 
         <p className="text-sm text-gray-600">
           Les présentes conditions régissent l&apos;accès et l&apos;utilisation du service MonDevis,
@@ -35,7 +35,7 @@ export default function CgvPage() {
           Deux abonnements sont proposés, facturés chaque mois via Stripe :
         </p>
         <ul className="text-sm text-gray-600 list-disc pl-6">
-          <li><strong>Pro</strong> : 19 € TTC / mois — devis illimités, signature électronique, statistiques, support prioritaire.</li>
+          <li><strong>Pro</strong> : 9,99 € TTC / mois — devis illimités, signature électronique, statistiques, support prioritaire.</li>
           <li><strong>Business</strong> : 49 € TTC / mois — tout le plan Pro, factures Peppol, multi-utilisateurs, marque blanche, API.</li>
         </ul>
         <p className="text-sm text-gray-600">
