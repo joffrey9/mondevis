@@ -68,6 +68,8 @@ Application web SaaS permettant aux artisans de créer, signer et envoyer des de
 - [ ] Campagne d'acquisition (posts réseaux, WhatsApp, Meta Ads).
 - [ ] Suivi des testeurs et retours utilisateurs.
 - [ ] Optimisation du tunnel de conversion (landing → inscription → abonnement).
+- [ ] **Données structurées FAQPage (demandé par Jo le 29/11/2026, à faire plus tard)** :
+  JSON-LD `FAQPage` sur l'accueil avec les 6 questions de `#faq`, pour le SEO.
 - [ ] **RAPPEL DEMANDÉ PAR JO (02/11/2026)** : mettre la page Stripe Checkout en
   français (`locale: "fr"` dans `createCheckoutSession`, `src/app/actions/checkout.ts`).
   À faire plus tard, Jo a dit de laisser en l'état pour l'instant.
@@ -85,7 +87,8 @@ Application web SaaS permettant aux artisans de créer, signer et envoyer des de
   `price_1UfvP7RvirNv9z5klf9JOfnI` (l'ancienne valeur du `.env.local` n'existait
   qu'en mode test → `No such price` au Checkout). `NEXT_PUBLIC_STRIPE_PRICE_ID_PRO`
   mis à jour dans `.env.local` **et** dans Vercel Production, puis redéployé.
-  Business 49 € inchangé (`price_1U1fSHRvirNv9z5kG7HMn7ZU`). L'ancien prix Pro
+  Business 49 € inchangé (`price_1U1fSHRvirNv9z5kG7HMn7ZU`), **tarif confirmé par Jo le
+  29/11/2026** : ne pas le modifier sans demande. L'ancien prix Pro
   19 € (`price_1U1fSGRvirNv9z5kcxZyPNK7`) a été **archivé le 29/11/2026** à la
   demande de Jo (`active=false`) : plus proposé au checkout, les abonnés existants
   gardent leur montant.
@@ -95,8 +98,8 @@ Application web SaaS permettant aux artisans de créer, signer et envoyer des de
   4 événements), secret stocké en **Secret** sur Vercel, ancien endpoint supprimé.
   `GROQ_API_KEY` a aussi été **remplacée le 29/11/2026** (clé validée contre
   `/openai/v1/models`, posée en Secret sur Preview + Production, route
-  `/api/generate-description` testée en prod). Reste à Jo : révoquer l'ancienne clé
-  dans `console.groq.com/keys`.
+  `/api/generate-description` testée en prod). L'ancienne clé a été **révoquée par Jo
+  le 29/11/2026** : rotation close, ne pas relancer le sujet.
 - **Navbar et FAQ (29/11/2026)** : la Navbar est montée sur les pages publiques
   (accueil, `/pricing`, `/cgv`, mentions légales, confidentialité, rétractation) et
   **jamais** sur `/dashboard` ni `/auth` (ils ont leur propre en-tête). Elle est en
