@@ -38,7 +38,7 @@ export default function Navbar() {
         </div>
 
         {open && (
-          <div className="md:hidden mobile-menu bg-white/95 backdrop-blur-xl border-b border-gray-200/50 px-6 py-6 space-y-4">
+          <div className="md:hidden mobile-menu absolute inset-x-0 top-full bg-white border-b border-gray-200/50 px-6 py-6 space-y-4 shadow-lg max-h-[calc(100vh-4rem)] overflow-y-auto">
             <Link href="/#features" onClick={() => setOpen(false)} className="block text-base font-medium text-gray-700 hover:text-indigo-600 transition-colors">Fonctionnalités</Link>
             <Link href="/#how-it-works" onClick={() => setOpen(false)} className="block text-base font-medium text-gray-700 hover:text-indigo-600 transition-colors">Comment ça marche</Link>
             <Link href="/#pricing" onClick={() => setOpen(false)} className="block text-base font-medium text-gray-700 hover:text-indigo-600 transition-colors">Tarifs</Link>

@@ -67,7 +67,8 @@ export default function HomePage() {
       {/* ── HAUTE BARRE D'URGENCE ── */}
       <header className="relative z-40 bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-100">
         <div className="max-w-7xl mx-auto px-6 py-2 text-center text-xs sm:text-sm font-medium">
-          ⚠️ Obligation Peppol 2026 : mettez votre entreprise en conformité dès aujourd&apos;hui, en toute simplicité.
+          <span className="sm:hidden">⚠️ Obligation Peppol 2026 : conformez votre entreprise dès aujourd&apos;hui.</span>
+          <span className="hidden sm:inline">⚠️ Obligation Peppol 2026 : mettez votre entreprise en conformité dès aujourd&apos;hui, en toute simplicité.</span>
         </div>
       </header>
 

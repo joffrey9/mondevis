@@ -95,7 +95,30 @@ export default async function PricingPage() {
               Comparaison <span className="gradient-text">détaillée</span>
             </h2>
           </ScrollReveal>
-          <div className="overflow-x-auto">
+          {/* Mobile : cartes empilées (le tableau est trop large pour 320 px) */}
+          <div className="md:hidden space-y-2">
+            {comparisonRows.map((row, i) => (
+              <div key={i} className="rounded-xl border border-gray-200/60 bg-white/70 backdrop-blur px-4 py-3">
+                <p className="font-medium text-gray-800 text-sm">{row[0]}</p>
+                <div className="mt-2 grid grid-cols-3 gap-1 text-center text-xs text-gray-600">
+                  <div className="py-1">
+                    <span className="block text-[10px] uppercase tracking-wide text-gray-400">Débutant</span>
+                    {row[1]}
+                  </div>
+                  <div className="py-1 rounded-lg bg-indigo-50/70">
+                    <span className="block text-[10px] uppercase tracking-wide text-indigo-400">Pro</span>
+                    {row[2]}
+                  </div>
+                  <div className="py-1">
+                    <span className="block text-[10px] uppercase tracking-wide text-gray-400">Business</span>
+                    {row[3]}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-gray-200">
