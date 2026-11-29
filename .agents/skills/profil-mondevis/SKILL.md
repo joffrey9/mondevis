@@ -104,6 +104,10 @@ Application web SaaS permettant aux artisans de créer, signer et envoyer des de
   parent, cela casserait le sticky. Ses liens pointent vers `/#features`,
   `/#how-it-works`, `/#pricing`, `/#faq` pour fonctionner depuis n'importe quelle
   page, et l'accueil contient la section FAQ correspondante.
+  Mobile vérifié au navigateur (320/390 px) : le tableau comparatif de `/pricing`
+  est masqué sous `md` au profit de cartes empilées (il débordait), le menu s'ouvre
+  en surimpression (`absolute top-full`, sans étirer la Navbar) et le fond de la
+  Navbar est à 0.94 d'opacité pour rester lisible sans `backdrop-filter`.
 - **Réseaux officiels dans le footer (29/11/2026)** : Facebook et Instagram
   `@mondedevis`, LinkedIn `in/joffrey-fortemps-b56664a7`, TikTok
   `@mondedevis.eu`, YouTube `@joffreyfortemps5372`.
