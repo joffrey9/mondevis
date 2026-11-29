@@ -96,6 +96,9 @@ Application web SaaS permettant aux artisans de créer, signer et envoyer des de
   reproposer « plus de posts », « plus de vidéos » ou « plus de prospection à
   froid » comme réponse : proposer un canal mesurable, avec un budget, une durée
   et une règle de décision. Pistes classées dans `REPRISE-2026-11-29.md`.
+  **Prochaine question attendue** : le lancement du test Google Ads Peppol (ou sa
+  variante SEO à budget 0) — prompt prêt à coller dans `REPRISE-2026-11-29.md`
+  (§ Prochaine question probable). Ne pas relancer le sujet de soi-même avant.
 - **Tarif Pro 9,99 €/mois en prod (29/11/2026)** : prix Stripe **live**
   `price_1UfvP7RvirNv9z5klf9JOfnI` (l'ancienne valeur du `.env.local` n'existait
   qu'en mode test → `No such price` au Checkout). `NEXT_PUBLIC_STRIPE_PRICE_ID_PRO`
