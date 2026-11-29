@@ -1,9 +1,10 @@
 import Link from "next/link";
 import {
   ArrowRight, CheckCircle, FileText, Send, BarChart3,
-  Sparkles, Mail, PenTool,
+  Sparkles, Mail, PenTool, ChevronDown,
 } from "lucide-react";
 import ScrollReveal from "./components/ScrollReveal";
+import Navbar from "./components/Navbar";
 
 const socials = [
   {
@@ -55,7 +56,7 @@ const socials = [
 
 export default function HomePage() {
   return (
-    <div className="relative min-h-screen bg-[#fafbff] overflow-hidden">
+    <div className="relative min-h-screen bg-[#fafbff]">
       {/* Halos flous — même décor que /pricing */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10">
         <div className="floating-shape w-96 h-96 bg-gradient-to-br from-violet-400 to-indigo-600 -top-20 -left-20 animate-float" />
@@ -64,14 +65,16 @@ export default function HomePage() {
       </div>
 
       {/* ── HAUTE BARRE D'URGENCE ── */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-100">
+      <header className="relative z-40 bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-100">
         <div className="max-w-7xl mx-auto px-6 py-2 text-center text-xs sm:text-sm font-medium">
           ⚠️ Obligation Peppol 2026 : mettez votre entreprise en conformité dès aujourd&apos;hui, en toute simplicité.
         </div>
       </header>
 
+      <Navbar />
+
       {/* ── HERO SECTION ── */}
-      <section className="relative pt-24 pb-20 md:pt-32 md:pb-28">
+      <section className="relative pt-12 pb-20 md:pt-16 md:pb-28">
         <div className="relative max-w-6xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
@@ -171,7 +174,7 @@ export default function HomePage() {
       </section>
 
       {/* ── COMMENT ÇA MARCHE EN 3 ÉTAPES ── */}
-      <section id="how-it-works" className="relative py-20 md:py-24">
+      <section id="how-it-works" className="relative scroll-mt-20 py-20 md:py-24">
         <div className="relative max-w-6xl mx-auto px-6">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-5xl font-extrabold text-gray-900">
@@ -226,7 +229,7 @@ export default function HomePage() {
       </section>
 
       {/* ── POURQUOI CHOISIR MON DEVIS ? ── */}
-      <section id="features" className="relative py-20 md:py-24">
+      <section id="features" className="relative scroll-mt-20 py-20 md:py-24">
         <div className="relative max-w-6xl mx-auto px-6">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-5xl font-extrabold text-gray-900">
@@ -266,7 +269,7 @@ export default function HomePage() {
       </section>
 
       {/* ── GRILLE TARIFAIRE ── */}
-      <section id="pricing" className="relative py-20 md:py-24">
+      <section id="pricing" className="relative scroll-mt-20 py-20 md:py-24">
         <div className="relative max-w-5xl mx-auto px-6">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-5xl font-extrabold text-gray-900">
@@ -342,6 +345,88 @@ export default function HomePage() {
               Voir la grille détaillée →
             </Link>
           </p>
+        </div>
+      </section>
+
+      {/* ── FAQ ── */}
+      <section id="faq" className="relative scroll-mt-20 py-20 md:py-24">
+        <div className="relative max-w-3xl mx-auto px-6">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl md:text-5xl font-extrabold text-gray-900">
+              Questions <span className="gradient-text">fréquentes</span>
+            </h2>
+            <p className="mt-4 text-lg text-gray-500">
+              Tout ce qu&apos;il faut savoir avant de créer votre premier devis.
+            </p>
+          </div>
+
+          <div className="space-y-3">
+            <details className="group bg-white/70 backdrop-blur border border-gray-200/50 rounded-2xl px-6 py-4 shadow-sm">
+              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-gray-900 [&::-webkit-details-marker]:hidden">
+                <span>MonDevis est-il conforme à l&apos;obligation Peppol 2026 ?</span>
+                <ChevronDown className="w-5 h-5 text-indigo-500 shrink-0 transition-transform duration-300 group-open:rotate-180" />
+              </summary>
+              <p className="mt-3 text-sm text-gray-500">
+                Oui. Les factures sont générées au format UBL et envoyées sur le réseau Peppol,
+                la norme exigée pour les échanges entre entreprises en Belgique.
+              </p>
+            </details>
+
+            <details className="group bg-white/70 backdrop-blur border border-gray-200/50 rounded-2xl px-6 py-4 shadow-sm">
+              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-gray-900 [&::-webkit-details-marker]:hidden">
+                <span>Faut-il des connaissances en comptabilité ?</span>
+                <ChevronDown className="w-5 h-5 text-indigo-500 shrink-0 transition-transform duration-300 group-open:rotate-180" />
+              </summary>
+              <p className="mt-3 text-sm text-gray-500">
+                Non. La TVA est calculée automatiquement selon le pays et le type de prestation,
+                et les totaux se mettent à jour au fur et à mesure que vous saisissez vos lignes.
+              </p>
+            </details>
+
+            <details className="group bg-white/70 backdrop-blur border border-gray-200/50 rounded-2xl px-6 py-4 shadow-sm">
+              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-gray-900 [&::-webkit-details-marker]:hidden">
+                <span>Puis-je essayer sans carte bancaire ?</span>
+                <ChevronDown className="w-5 h-5 text-indigo-500 shrink-0 transition-transform duration-300 group-open:rotate-180" />
+              </summary>
+              <p className="mt-3 text-sm text-gray-500">
+                Oui. L&apos;offre Découverte permet 3 devis par mois sans carte, et l&apos;essai Pro
+                de 14 jours ne demande pas de moyen de paiement.
+              </p>
+            </details>
+
+            <details className="group bg-white/70 backdrop-blur border border-gray-200/50 rounded-2xl px-6 py-4 shadow-sm">
+              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-gray-900 [&::-webkit-details-marker]:hidden">
+                <span>Que se passe-t-il à la fin de l&apos;essai gratuit ?</span>
+                <ChevronDown className="w-5 h-5 text-indigo-500 shrink-0 transition-transform duration-300 group-open:rotate-180" />
+              </summary>
+              <p className="mt-3 text-sm text-gray-500">
+                Vous choisissez de continuer ou non. Sans abonnement, votre compte repasse
+                simplement sur l&apos;offre gratuite : rien n&apos;est prélevé automatiquement.
+              </p>
+            </details>
+
+            <details className="group bg-white/70 backdrop-blur border border-gray-200/50 rounded-2xl px-6 py-4 shadow-sm">
+              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-gray-900 [&::-webkit-details-marker]:hidden">
+                <span>Puis-je résilier à tout moment ?</span>
+                <ChevronDown className="w-5 h-5 text-indigo-500 shrink-0 transition-transform duration-300 group-open:rotate-180" />
+              </summary>
+              <p className="mt-3 text-sm text-gray-500">
+                Oui, en un clic depuis votre tableau de bord. L&apos;abonnement reste actif
+                jusqu&apos;à la fin de la période déjà payée, sans frais de résiliation.
+              </p>
+            </details>
+
+            <details className="group bg-white/70 backdrop-blur border border-gray-200/50 rounded-2xl px-6 py-4 shadow-sm">
+              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-gray-900 [&::-webkit-details-marker]:hidden">
+                <span>Où sont hébergées mes données ?</span>
+                <ChevronDown className="w-5 h-5 text-indigo-500 shrink-0 transition-transform duration-300 group-open:rotate-180" />
+              </summary>
+              <p className="mt-3 text-sm text-gray-500">
+                Vos devis, factures et données clients sont stockés dans une base PostgreSQL
+                managée hébergée en Europe, conformément au RGPD.
+              </p>
+            </details>
+          </div>
         </div>
       </section>
 

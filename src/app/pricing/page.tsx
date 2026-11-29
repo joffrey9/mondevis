@@ -1,11 +1,9 @@
-import Link from "next/link";
-import { ArrowLeft, PenTool } from "lucide-react";
 import ScrollReveal from "../components/ScrollReveal";
+import Navbar from "../components/Navbar";
 import PricingCard from "./PricingCard";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/db";
 import { PRICE_IDS } from "@/lib/plans";
-import { createCheckoutSession } from "@/app/actions/checkout";
 
 type Plan = {
   name: string;
@@ -53,30 +51,16 @@ export default async function PricingPage() {
 
   return (
     <div className="min-h-screen bg-[#fafbff]">
+      <Navbar />
       {/* Floating shapes */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10">
         <div className="floating-shape w-96 h-96 bg-gradient-to-br from-violet-400 to-indigo-600 -top-20 -left-20 animate-float" />
         <div className="floating-shape w-80 h-80 bg-gradient-to-br from-pink-400 to-rose-500 bottom-1/3 -right-32 animate-float-delayed" />
       </div>
 
-      {/* Back link */}
-      <div className="max-w-6xl mx-auto px-6 pt-8">
-        <Link href="/" className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-indigo-600 transition-colors">
-          <ArrowLeft className="w-4 h-4" /> Retour à l&apos;accueil
-        </Link>
-      </div>
-
       {/* Header */}
-      <section className="px-6 pt-12 pb-8 text-center">
+      <section className="px-6 pt-16 pb-8 text-center">
         <div className="max-w-3xl mx-auto">
-          <div className="flex items-center justify-center gap-2 mb-6">
-            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-md">
-              <PenTool className="w-5 h-5 text-white" />
-            </div>
-            <span className="text-2xl font-extrabold text-gray-900 tracking-tight">
-              Mon<span className="gradient-text">Devis</span>
-            </span>
-          </div>
           <h1 className="text-4xl md:text-6xl font-extrabold text-gray-900">
             Des tarifs <span className="gradient-text">simples</span>
           </h1>

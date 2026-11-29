@@ -1,9 +1,11 @@
 import Link from "next/link";
+import Navbar from "../components/Navbar";
 
 export default function MentionsLegalesPage() {
   return (
-    <div className="min-h-screen py-20 px-6 bg-white">
-      <div className="max-w-3xl mx-auto prose prose-gray">
+    <div className="min-h-screen bg-white">
+      <Navbar />
+      <div className="max-w-3xl mx-auto px-6 pt-12 pb-20 prose prose-gray">
         <h1 className="text-3xl font-bold text-gray-900">Mentions légales</h1>
         <p className="text-sm text-gray-500 mt-2">Dernière mise à jour : 16 août 2026</p>
 
