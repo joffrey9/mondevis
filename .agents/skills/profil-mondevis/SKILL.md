@@ -56,12 +56,18 @@ Application web SaaS permettant aux artisans de créer, signer et envoyer des de
 
 ## Priorités
 
-1. **Acquisition via groupes Facebook d'artisans** (décision 30/09/2026) — 15-20 min/jour, kit prêt (`GROUPES-FACEBOOK-ARTISANS-2026.md` + `REPONSES-GROUPES-FACEBOOK.md`).
-2. **Partenariats B2B fiduciaires** (décision 30/09/2026) — 5 contacts/semaine, objectif 1-2 partenaires actifs fin octobre (`PLAN-B2B-2026.md` + `MESSAGES-B2B-2026.md`).
-3. **Test TikTok (décision 13/10/2026)** — 3 vidéos/semaine pendant 4 semaines, décision finale 09/11 (voir Décisions importantes).
-4. Posts organiques IG/FB : maintenance uniquement (Publer auto).
-5. Améliorer la rétention et la conversion.
-6. Relances WhatsApp : uniquement en conversion (jamais à froid).
+> **Réorientation du 29/11/2026** : Jo constate que le social organique ne donne
+> rien (≈2 500 vues cumulées, 0 contact) et que le B2B à froid est trop long et
+> trop difficile à cibler. Ces deux canaux sont **en pause**. La priorité est de
+> **choisir un canal d'acquisition alternatif et le tester**, pas de produire
+> plus de contenu. Détail et pistes : `REPRISE-2026-11-29.md` (§ Relance).
+
+1. **Trouver et tester un canal d'acquisition alternatif** (décision 29/11/2026).
+2. **Google Ads « facture Peppol »** — plan prêt, jamais lancé (`TEST-GOOGLE-ADS.md`, 70 € / 7 jours) : la piste la plus rapide pour mesurer l'intention réelle.
+3. **SEO « facture électronique Peppol »** — page d'atterrissage dédiée + JSON-LD FAQPage (coût 0, effet lent).
+4. Améliorer la rétention et la conversion (prix, tunnel, onboarding).
+5. Relances WhatsApp : uniquement en conversion (jamais à froid).
+6. Social organique et B2B à froid : **ne pas relancer** sans décision explicite de Jo.
 
 ## Prochaines étapes
 
@@ -83,6 +89,13 @@ Application web SaaS permettant aux artisans de créer, signer et envoyer des de
 
 ## Décisions importantes
 
+- **Relance de l'acquisition (décision Jo 29/11/2026)** : le social organique
+  (~2 500 vues, **0 contact**) et le B2B sortant (fiduciaires, groupes FB) sont
+  jugés **trop longs et trop difficiles à cibler**. Jo met ces deux canaux en
+  pause et demande une **solution alternative** pour relancer le projet. Ne pas
+  reproposer « plus de posts », « plus de vidéos » ou « plus de prospection à
+  froid » comme réponse : proposer un canal mesurable, avec un budget, une durée
+  et une règle de décision. Pistes classées dans `REPRISE-2026-11-29.md`.
 - **Tarif Pro 9,99 €/mois en prod (29/11/2026)** : prix Stripe **live**
   `price_1UfvP7RvirNv9z5klf9JOfnI` (l'ancienne valeur du `.env.local` n'existait
   qu'en mode test → `No such price` au Checkout). `NEXT_PUBLIC_STRIPE_PRICE_ID_PRO`
