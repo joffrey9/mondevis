@@ -97,6 +97,13 @@ Application web SaaS permettant aux artisans de créer, signer et envoyer des de
   `/openai/v1/models`, posée en Secret sur Preview + Production, route
   `/api/generate-description` testée en prod). Reste à Jo : révoquer l'ancienne clé
   dans `console.groq.com/keys`.
+- **Navbar et FAQ (29/11/2026)** : la Navbar est montée sur les pages publiques
+  (accueil, `/pricing`, `/cgv`, mentions légales, confidentialité, rétractation) et
+  **jamais** sur `/dashboard` ni `/auth` (ils ont leur propre en-tête). Elle est en
+  `sticky`, pas `fixed` : ne pas réintroduire `overflow-hidden` sur un conteneur
+  parent, cela casserait le sticky. Ses liens pointent vers `/#features`,
+  `/#how-it-works`, `/#pricing`, `/#faq` pour fonctionner depuis n'importe quelle
+  page, et l'accueil contient la section FAQ correspondante.
 - **Réseaux officiels dans le footer (29/11/2026)** : Facebook et Instagram
   `@mondedevis`, LinkedIn `in/joffrey-fortemps-b56664a7`, TikTok
   `@mondedevis.eu`, YouTube `@joffreyfortemps5372`.
