@@ -48,6 +48,10 @@ Application web SaaS permettant aux artisans de créer, signer et envoyer des de
   d'attendre des réponses.
 
 - **Cap TikTok (décision Jo 13/10/2026)** — voir Décisions importantes.
+- **Production saine (29/11/2026)** — `mondedevis.eu` sert le Pro à **9,99 €/mois**
+  (accueil, `/pricing`, `/cgv`) et le Checkout utilise le prix **live** 9,99 €.
+  Accueil aligné sur la charte des autres pages ; footer avec Facebook, Instagram
+  et TikTok officiels. Détail et vérifications : `REPRISE-2026-11-29.md`.
 
 ## Priorités
 
@@ -66,6 +70,9 @@ Application web SaaS permettant aux artisans de créer, signer et envoyer des de
 - [ ] **RAPPEL DEMANDÉ PAR JO (02/11/2026)** : mettre la page Stripe Checkout en
   français (`locale: "fr"` dans `createCheckoutSession`, `src/app/actions/checkout.ts`).
   À faire plus tard, Jo a dit de laisser en l'état pour l'instant.
+- [ ] Archiver l'ancien prix Stripe Pro 19 € (`price_1U1fSGRvirNv9z5kcxZyPNK7`)
+  **si Jo le demande** (action de facturation, accord explicite requis).
+- [ ] Ajouter LinkedIn / YouTube au footer dès que Jo fournit les URL.
 
 ## Contraintes
 
@@ -76,6 +83,22 @@ Application web SaaS permettant aux artisans de créer, signer et envoyer des de
 
 ## Décisions importantes
 
+- **Tarif Pro 9,99 €/mois en prod (29/11/2026)** : prix Stripe **live**
+  `price_1UfvP7RvirNv9z5klf9JOfnI` (l'ancienne valeur du `.env.local` n'existait
+  qu'en mode test → `No such price` au Checkout). `NEXT_PUBLIC_STRIPE_PRICE_ID_PRO`
+  mis à jour dans `.env.local` **et** dans Vercel Production, puis redéployé.
+  Business 49 € inchangé (`price_1U1fSHRvirNv9z5kG7HMn7ZU`). L'ancien prix Pro
+  19 € (`price_1U1fSGRvirNv9z5kcxZyPNK7`) est **resté actif** : ne pas l'archiver
+  sans accord de Jo (fait de facturation).
+- **« Déploiement impossible » = commits non poussés (29/11/2026)** : deux commits
+  traînaient en local (`aaaedfa..6ffce43`), Vercel servait un build vieux de 9 jours.
+  Vérifier `git log origin/master..HEAD` avant d'accuser Vercel.
+- **Charte de l'accueil (29/11/2026)** : Jo veut les **mêmes couleurs que les autres
+  pages**. L'accueil utilise donc le fond `#fafbff`, les halos flous violet/rose, les
+  cartes glass et les boutons indigo→violet de `/pricing`. Ne pas réintroduire de hero
+  indigo foncé ni de footer noir. Les CTA sont des `<Link>` (jamais des `<button>` sans
+  handler) et le footer pointe vers Facebook/Instagram `@mondedevis` et TikTok
+  `@mondedevis.eu`.
 - **Cap TikTok (décision Jo 13/10/2026)** : IG, LinkedIn, YouTube et FB organiques
   = ~0 retour confirmé → **test structuré de 4 semaines sur TikTok** (haut de
   tunnel : visibilité + DM, pas vente directe). Angle : « menuisier qui aide les
