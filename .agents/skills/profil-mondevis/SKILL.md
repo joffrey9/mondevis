@@ -89,6 +89,11 @@ Application web SaaS permettant aux artisans de créer, signer et envoyer des de
   19 € (`price_1U1fSGRvirNv9z5kcxZyPNK7`) a été **archivé le 29/11/2026** à la
   demande de Jo (`active=false`) : plus proposé au checkout, les abonnés existants
   gardent leur montant.
+- **Secret webhook Stripe renouvelé (29/11/2026)** : l'ancien `STRIPE_WEBHOOK_SECRET`
+  avait fuité lors d'un `netlify env:import`. Nouvel endpoint
+  `we_1UhBJRRvirNv9z5kyrizx1ib` (`https://mondedevis.eu/api/webhooks/stripe`, mêmes
+  4 événements), secret stocké en **Secret** sur Vercel, ancien endpoint supprimé.
+  `GROQ_API_KEY` reste à tourner depuis la console Groq (pas d'API de création).
 - **Réseaux officiels dans le footer (29/11/2026)** : Facebook et Instagram
   `@mondedevis`, LinkedIn `in/joffrey-fortemps-b56664a7`, TikTok
   `@mondedevis.eu`, YouTube `@joffreyfortemps5372`.

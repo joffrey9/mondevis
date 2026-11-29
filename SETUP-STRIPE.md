@@ -4,6 +4,13 @@
 > ✅ Code implémenté (checkout + webhook + portal + UI pricing/dashboard).
 > ✅ Produits & prix **créés en mode TEST** + clés configurées dans `.env.local`.
 > 🔜 Reste : gating Pro, passage LIVE avant la vente (§6), test Portal annulation.
+>
+> **Mise à jour 29/11/2026** — le tarif Pro est passé à **9,99 €/mois**. Prix **live**
+> utilisé par le site : `price_1UfvP7RvirNv9z5klf9JOfnI` (variable
+> `NEXT_PUBLIC_STRIPE_PRICE_ID_PRO`). L'ancien prix live **19 €**
+> (`price_1U1fSGRvirNv9z5kcxZyPNK7`) est **archivé** depuis cette date.
+> Les price IDs `price_1U0DU…` ci-dessous sont ceux du **mode TEST** : ne pas les
+> utiliser en production.
 
 ---
 
@@ -41,6 +48,9 @@ NEXT_PUBLIC_STRIPE_PRICE_ID_BUSINESS=price_1U0DU7RvirNv9z5ktUlUG9vS
 ---
 
 ## 3. ✅ Produits & prix TEST créés (via CLI Stripe, mode test)
+
+> ⚠️ Historique : ces prix test (19 € / 49 €) ne servent qu'aux essais locaux.
+> La production utilise les prix **live** listés en §6 (Pro 9,99 €, Business 49 €).
 
 | Plan | Produit | Prix | Montant |
 |---|---|---|---|
@@ -99,7 +109,8 @@ stripe listen --forward-to localhost:3000/api/webhooks/stripe
 
 > **Statut au 07/08/2026** : ✅ **PRODUITS/PRIX LIVE CRÉÉS** (setup réussi avec `sk_live_`).
 > - ✅ Compte `acct_1Ths6ORvirNv9z5k` : `charges_enabled = OUI` (prêt à encaisser)
-> - ✅ **MonDevis Pro** → `prod_V1iuu8wPSxtmQZ` · 19€/mois → `price_1U1fSGRvirNv9z5kcxZyPNK7`
+> - ✅ **MonDevis Pro** → `prod_V1iuu8wPSxtmQZ` · **9,99 €/mois** → `price_1UfvP7RvirNv9z5klf9JOfnI`
+>   (ancien prix 19 € `price_1U1fSGRvirNv9z5kcxZyPNK7` archivé le 29/11/2026)
 > - ✅ **MonDevis Business** → `prod_V1iuAesxVlMcmJ` · 49€/mois → `price_1U1fSHRvirNv9z5kG7HMn7ZU`
 > - 🔜 Reste : `pk_live_` dans `.env.local`, webhook endpoint **live** + `whsec_`, test paiement live
 
@@ -145,7 +156,7 @@ stripe listen --forward-to localhost:3000/api/webhooks/stripe
 ### 6.5. Checklist LIVE
 
 - [x] Onboarding Stripe complet (`charges_enabled = true`)
-- [x] Produit + prix **Pro** live (19€/mois) → `price_1U1fSGRvirNv9z5kcxZyPNK7`
+- [x] Produit + prix **Pro** live (**9,99 €/mois**) → `price_1UfvP7RvirNv9z5klf9JOfnI` (depuis le 29/11/2026 ; ancien 19 € archivé)
 - [x] Produit + prix **Business** live (49€/mois) → `price_1U1fSHRvirNv9z5kG7HMn7ZU`
 - [x] `.env.local` : `sk_live_` + price IDs live (reste `pk_live_` + `whsec_`)
 - [ ] Webhook endpoint **live** configuré + `whsec_` live dans `.env.local`

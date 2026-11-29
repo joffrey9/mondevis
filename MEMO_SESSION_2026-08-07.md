@@ -1,6 +1,11 @@
 # MEMO SESSION — 2026-08-07 (handoff : reprise prochaine session)
 
 > **SCOPE** : `~/Desktop/MonDevis` uniquement (MonDevis = le produit qu'on vend).
+>
+> ⚠️ **Document historique.** Depuis le **29/11/2026**, le Pro est à **9,99 €/mois**
+> (`price_1UfvP7RvirNv9z5klf9JOfnI`) et l'ancien prix live 19 €
+> (`price_1U1fSGRvirNv9z5kcxZyPNK7`) est archivé. Fiche à jour :
+> `REPRISE-2026-11-29.md`. Les prix 19 € cités ci-dessous décrivent l'état du 07/08.
 
 ## ✅ Fait aujourd'hui (tout commité sauf mémo + .env.local)
 
@@ -21,7 +26,7 @@
 
 | Plan | Produit | Prix live |
 |---|---|---|
-| MonDevis Pro | `prod_V1iuu8wPSxtmQZ` | 19€/mois → `price_1U1fSGRvirNv9z5kcxZyPNK7` |
+| MonDevis Pro | `prod_V1iuu8wPSxtmQZ` | ~~19€/mois~~ → **9,99 €/mois** depuis le 29/11/2026 : `price_1UfvP7RvirNv9z5klf9JOfnI` (ancien prix archivé) |
 | MonDevis Business | `prod_V1iuAesxVlMcmJ` | 49€/mois → `price_1U1fSHRvirNv9z5kG7HMn7ZU` |
 
 - **`.env.local` (à jour, jamais commité)** :
