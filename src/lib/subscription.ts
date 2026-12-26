@@ -24,16 +24,24 @@ export async function isSubscribed(userId?: string): Promise<boolean> {
   const sub = await getUserSubscription(userId);
   if (sub?.status === "active" || sub?.status === "trialing") return true;
 
-  // Accès fondateur : Jo (rôle "admin") utilise son propre outil gratuitement,
-  // sans abonnement Stripe. Traité comme abonné partout (quota illimité, etc.).
+  // Accès fondateur : Jo utilise son propre outil gratuitement, sans abonnement
+  // Stripe. Traité comme abonné partout (quota illimité, etc.), même si le rôle
+  // en base n'est pas "admin" ou si la session est sur un autre compte.
+  const FOUNDER_EMAILS = ["joffreyfortemps@gmail.com"];
   let id = userId;
+  let sessionEmail: string | null = null;
   if (!id) {
     const session = await auth();
     id = session?.user?.id;
+    sessionEmail = session?.user?.email ?? null;
   }
-  if (!id) return false;
-  const user = await prisma.user.findUnique({ where: { id }, select: { role: true } });
-  return user?.role === "admin";
+  const user = id
+    ? await prisma.user.findUnique({ where: { id }, select: { role: true, email: true } })
+    : null;
+  if (user?.role === "admin") return true;
+  if (user?.email && FOUNDER_EMAILS.includes(user.email)) return true;
+  if (sessionEmail && FOUNDER_EMAILS.includes(sessionEmail)) return true;
+  return false;
 }
 
 /**
