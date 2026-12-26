@@ -94,6 +94,10 @@ export default function HomePage() {
                 Conçu pour les indépendants, artisans et TPE qui refusent les logiciels comptables
                 complexes à 40€/mois. Simple, rapide et 100 % conforme à la législation européenne.
               </p>
+              <p className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-indigo-600">
+                <Sparkles className="w-4 h-4" />
+                Nouveau : Max, l&apos;assistant qui vous aide à créer vos plans techniques et vos devis, par texte ou par la voix.
+              </p>
               <div className="mt-8 flex flex-col sm:flex-row gap-3">
                 <Link
                   href="/auth/signin"
