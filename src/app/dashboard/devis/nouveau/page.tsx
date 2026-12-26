@@ -54,7 +54,14 @@ function NouveauDevisForm() {
   const searchParams = useSearchParams();
   const editId = searchParams.get("editId");
   const clientIdParam = searchParams.get("clientId");
+  const descriptionParam = searchParams.get("description");
   const [selectedClientId, setSelectedClientId] = useState("");
+
+  useEffect(() => {
+    if (descriptionParam) {
+      setDescription(descriptionParam);
+    }
+  }, [descriptionParam]);
 
   const tvaOptions = getTvaRates(country);
 

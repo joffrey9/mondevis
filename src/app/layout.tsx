@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Providers } from "./providers";
+import MaxAssistant from "@/app/components/MaxAssistant";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -49,6 +50,7 @@ export default function RootLayout({
       </head>
       <body>
         <Providers>{children}</Providers>
+        <MaxAssistant />
       </body>
     </html>
   );

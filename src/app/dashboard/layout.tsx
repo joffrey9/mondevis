@@ -41,7 +41,24 @@ export default function DashboardLayout({
           </div>
         </div>
       </nav>
-      {children}
+      <div className="pb-16 md:pb-0">{children}</div>
+
+      {/* Bottom navigation (mobile) */}
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#0a0a14]/95 backdrop-blur-lg border-t border-gray-200/50 dark:border-white/5 shadow-lg">
+        <div className="flex items-center justify-around h-14">
+          {navItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="flex flex-col items-center justify-center gap-0.5 text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition"
+            >
+              <item.icon className="w-5 h-5" />
+              <span className="text-[10px] font-medium">{item.label.split(" ")[0]}</span>
+            </Link>
+          ))}
+        </div>
+      </nav>
+
     </div>
   );
 }
